@@ -1172,7 +1172,6 @@
         role: "Lead Game Designer & Technical Designer",
         categories: ["studio", "unreal"],
         coverImage: "assets/inc-conquer.png",
-        hoverVideo: "assets/inc-sell-package.mp4",
         summary: "Co-op hex-grid incremental colony game in Unreal Engine 5 where players start small, automate production, lead an AI combat squad, and monopolize the island. Worked across tools programming, C++ gameplay/AI, and economy systems design.",
         tags: ["Unreal Engine 5", "C++ & Blueprints", "GAS & StateTree", "Scriptable Tools", "Systems & Economy"],
         featuredStats: [
@@ -1258,19 +1257,17 @@
             title: "World Editor V2 (4-Tier Hex World Tool)",
             caption: "Stamp reusable hex zones, preview world resources, and save safely with Git LFS lock checks.",
             img: "assets/inc-world-editor.png",
-            mediaIndex: 3
+            mediaIndex: 1
           },
           {
             title: "Zone Creation Editor (Live Hex Brush Palette)",
             caption: "Paint terrain, props, resources, and blockers with rotation, height stepping, and live thumbnails.",
             img: "assets/inc-zone-editor.png",
-            mediaIndex: 4
+            mediaIndex: 2
           }
         ],
         media: [
           { label: "🌟 Progression (Start Small → Monopolize!)", type: "image", url: "assets/inc-banner.jpg" },
-          { label: "🎬 Selling & Packaging Loop", type: "video", url: "assets/inc-sell-package.mp4" },
-          { label: "🎬 Token & Gameplay Clip", type: "video", url: "assets/inc-token.mp4" },
           { label: "🛠️ World Editor V2 (UE5 Tool)", type: "image", url: "assets/inc-world-editor.png" },
           { label: "🛠️ Zone Creation Editor", type: "image", url: "assets/inc-zone-editor.png" },
           { label: "📷 Automate & Production", type: "image", url: "assets/inc-automate.png" },
@@ -1654,7 +1651,7 @@
             <div class="card-tags">
               ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
             </div>
-            ${p.featured ? `<div class="featured-cta">View Full Breakdown &amp; Clips →</div>` : ``}
+            ${p.featured ? `<div class="featured-cta">View Full Breakdown →</div>` : ``}
           </div>
         </article>
       `).join("");
