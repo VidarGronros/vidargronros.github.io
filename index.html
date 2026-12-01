@@ -6,6 +6,24 @@
   <title>Vidar Grönros | Technical Game Designer & Game Designer Portfolio</title>
   <meta name="description" content="Portfolio of Vidar Grönros, Technical Game Designer & Game Designer. Unreal Engine 5, Blueprints, GAS, C++, Roblox Studio (Luau), and Unity (C#)." />
   <style>
+    /* Self-hosted fonts (OFL licensed) */
+    @font-face {
+      font-family: 'Bricolage Grotesque';
+      font-style: normal;
+      font-weight: 600 800;
+      font-stretch: 100%;
+      font-display: swap;
+      src: url(assets/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Caveat';
+      font-style: normal;
+      font-weight: 600 700;
+      font-display: swap;
+      src: url(assets/fonts/caveat-latin.woff2) format('woff2');
+    }
+
     /* Science-backed 60-30-10 Botanical Green Palette
        Core tones: #E3EED4 · #AEC3B0 · #6B9071 · #375534 · #0F2A1D */
     :root[data-theme="light"] {
@@ -32,6 +50,10 @@
       --shadow: 0 10px 26px -12px rgba(15, 42, 29, 0.12), 0 2px 6px -1px rgba(15, 42, 29, 0.05);
       --shadow-hover: 0 18px 34px -12px rgba(15, 42, 29, 0.18), 0 4px 12px -2px rgba(55, 85, 52, 0.10);
       --backdrop: rgba(15, 42, 29, 0.62);
+      --honey: #f2b134;
+      --honey-soft: rgba(242, 177, 52, 0.38);
+      --honey-text: #7a5300;
+      --polaroid: #ffffff;
     }
 
     :root[data-theme="dark"] {
@@ -58,6 +80,10 @@
       --shadow: 0 14px 34px -10px rgba(4, 14, 9, 0.55);
       --shadow-hover: 0 20px 40px -10px rgba(4, 14, 9, 0.7);
       --backdrop: rgba(6, 18, 12, 0.84);
+      --honey: #f5c04f;
+      --honey-soft: rgba(245, 192, 79, 0.32);
+      --honey-text: #f5c04f;
+      --polaroid: #f3f7ee;
     }
 
     * {
@@ -128,8 +154,8 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      background: var(--honey);
+      box-shadow: 0 0 12px var(--honey);
     }
 
     .brand-role {
@@ -621,6 +647,72 @@
       font-style: normal;
     }
 
+    .modal-case-section + .modal-case-section {
+      margin-top: 22px;
+    }
+
+    .iter-head,
+    .iter-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 1fr;
+      gap: 20px;
+    }
+
+    .iter-head span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-text);
+      padding-bottom: 6px;
+    }
+
+    .iter-row {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .iter-area {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .iter-row p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.52;
+      margin: 0;
+    }
+
+    .iter-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .iter-mlabel {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .iter-head {
+        display: none;
+      }
+      .iter-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .iter-mlabel {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent-text);
+        margin-bottom: 2px;
+      }
+    }
+
     @media (max-width: 960px) {
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1043,6 +1135,320 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ---------- Personal touches ---------- */
+    .hero h1,
+    .card-title,
+    .modal-title-group h2,
+    .about-title,
+    .brand > span:nth-child(2) {
+      font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+    }
+
+    .marker {
+      background: linear-gradient(transparent 58%, var(--honey-soft) 58%, var(--honey-soft) 92%, transparent 92%);
+      padding: 0 4px;
+      margin: 0 -4px;
+    }
+
+    .wave {
+      display: inline-block;
+      transform-origin: 70% 70%;
+      animation: wave 2.4s ease-in-out 0.6s 2;
+    }
+
+    .hero h1:hover .wave {
+      animation: wave 1.2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      40% { transform: rotate(-4deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-inner {
+      max-width: 640px;
+    }
+
+    .now-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      margin-top: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      font-family: inherit;
+      font-size: 0.88rem;
+      text-align: left;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .now-pill:hover {
+      border-color: var(--honey);
+      transform: translateY(-1px);
+    }
+
+    .now-pill strong {
+      color: var(--text);
+    }
+
+    .now-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--honey);
+      box-shadow: 0 0 0 0 var(--honey-soft);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 var(--honey-soft); }
+      70% { box-shadow: 0 0 0 8px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .hero-actions .btn {
+      padding: 10px 18px;
+      font-size: 0.92rem;
+    }
+
+    .btn-honey {
+      background: var(--honey);
+      border-color: var(--honey);
+      color: #2b1d00;
+    }
+
+    .btn-honey:hover {
+      background: var(--honey);
+      border-color: var(--honey);
+      filter: brightness(1.05);
+    }
+
+    .hero-photos {
+      position: relative;
+      height: 440px;
+    }
+
+    .polaroid {
+      position: absolute;
+      width: 52%;
+      padding: 9px 9px 0;
+      background: var(--polaroid);
+      border-radius: 4px;
+      box-shadow: 0 14px 30px -12px rgba(15, 42, 29, 0.35), 0 2px 6px rgba(15, 42, 29, 0.08);
+      transition: transform 0.25s ease, z-index 0s;
+      cursor: pointer;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .polaroid figcaption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem;
+      color: #2d4636;
+      text-align: center;
+      padding: 4px 0 6px;
+      line-height: 1.1;
+    }
+
+    .polaroid:nth-child(1) { top: 4px; left: 0; transform: rotate(-6deg); z-index: 1; }
+    .polaroid:nth-child(2) { top: 34px; right: 0; transform: rotate(5deg); z-index: 2; }
+    .polaroid:nth-child(3) { bottom: 0; left: 22%; transform: rotate(-2deg); z-index: 3; }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.05);
+      z-index: 5;
+    }
+
+    .tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 70px;
+      height: 20px;
+      transform: translateX(-50%) rotate(-3deg);
+      background: var(--honey-soft);
+      border-radius: 2px;
+    }
+
+    .featured-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--honey);
+      vertical-align: middle;
+      transform: translateY(-1px);
+    }
+
+    .project-card.featured .card-media img {
+      object-position: center 45%;
+    }
+
+    /* About */
+    .about {
+      margin: 8px 0 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+    }
+
+    .about-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .about p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.68;
+      margin-bottom: 12px;
+    }
+
+    .about p strong {
+      color: var(--text);
+    }
+
+    .how-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-mid);
+      font-weight: 800;
+      margin: 8px 0 14px;
+    }
+
+    .how-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .how-list li {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .how-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .how-list strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .how-list span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .cta-strip {
+      margin-top: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 22px 26px;
+      border-radius: 16px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+    }
+
+    .cta-strip strong {
+      display: block;
+      font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .cta-strip span {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-photos {
+        display: none;
+      }
+      .about-grid {
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-actions a[href^="mailto"] {
+        display: none;
+      }
+      .nav-actions .btn {
+        padding: 7px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wave, .now-dot { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1073,27 +1479,54 @@
   <main class="container">
     <!-- CLEAN EDITORIAL HERO -->
     <section class="hero">
-      <div class="hero-inner">
-        <span class="hero-eyebrow">Game &amp; Technical Designer · Stockholm, Sweden</span>
-        <h1>Hi, I'm Vidar Grönros.</h1>
-        <p class="hero-bio">
-          Nearly 4 years at <strong>The Gang</strong> taking player-centric games from rough prototype to shipped release, bridging game design, <strong>UE5 C++ &amp; tooling</strong>, progression systems, and tactile game feel.
-        </p>
-        <div class="hero-meta-line">
-          <span>Unreal Engine 5 (C++ · Blueprints · GAS · StateTree)</span>
-          <span class="sep">·</span>
-          <span>Roblox Studio (Luau)</span>
-          <span class="sep">·</span>
-          <span>Unity (C#)</span>
+      <div class="hero-grid">
+        <div class="hero-inner">
+          <span class="hero-eyebrow">Game &amp; Technical Designer · Stockholm, Sweden</span>
+          <h1>Hi, I'm <span class="marker">Vidar</span>! <span class="wave">👋</span></h1>
+          <p class="hero-bio">
+            I'm a game designer who likes to build things myself. For nearly four years at <strong>The Gang</strong> I've taken games from rough prototype to finished release, usually as lead designer. Building my own prototypes in <strong>Unreal, C++ and Blueprints</strong> lets me get an idea playable early, test it, and find the fun before anyone spends weeks on it.
+          </p>
+          <button class="now-pill" type="button" data-open="incremental">
+            <span class="now-dot"></span>
+            <span><strong>Right now:</strong> leading design on an unannounced UE5 co-op game. Yes, the one with the bees with guns.</span>
+          </button>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">See my work ↓</a>
+            <a class="btn btn-honey" href="mailto:v-ros@live.se">Say hi ✉️</a>
+          </div>
+          <div class="hero-meta-line">
+            <span>Unreal Engine 5 (C++ · Blueprints · GAS · StateTree)</span>
+            <span class="sep">·</span>
+            <span>Roblox Studio (Luau)</span>
+            <span class="sep">·</span>
+            <span>Unity (C#)</span>
+          </div>
+        </div>
+        <div class="hero-photos">
+          <figure class="polaroid" data-open="releap">
+            <span class="tape"></span>
+            <img src="assets/releap-showcase.jpg" alt="The ReLeap arcade cabinet at a showcase" />
+            <figcaption>ReLeap, the cabinet we built</figcaption>
+          </figure>
+          <figure class="polaroid" data-open="amazon">
+            <span class="tape"></span>
+            <img src="assets/amazon-cover.jpg" alt="Amazon's Holiday Dash on Roblox" />
+            <figcaption>Holiday Dash on Roblox</figcaption>
+          </figure>
+          <figure class="polaroid" data-open="moove">
+            <span class="tape"></span>
+            <img src="assets/moove-cover.jpg" alt="Moove key art" />
+            <figcaption>Moove! (so many cows)</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- FILTER & GRID HEADER -->
-    <div class="section-bar">
+    <div class="section-bar" id="work">
       <div class="section-title">
         <span>Selected Projects</span>
-        <span class="section-hint">· Click any card for specific contributions &amp; gameplay clips</span>
+        <span class="section-hint">· Click a card to see what I actually did</span>
       </div>
       <div class="filter-tabs" id="filterTabs">
         <button class="filter-tab active" data-filter="all">All (9)</button>
@@ -1105,6 +1538,49 @@
 
     <!-- PROJECT CARDS GRID -->
     <section class="projects-grid" id="projectsGrid"></section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-grid">
+        <div>
+          <h2 class="about-title">A bit about me</h2>
+          <p>
+            I've loved building things in games for as long as I can remember. In a very early version of Minecraft, back when water flooded in every direction and you only had a small set of blocks, I once spent over 20 hours building a freight ship just because I could. That urge to make stuff is pretty much how I ended up here.
+          </p>
+          <p>
+            I studied game design on <strong>Gotland at Uppsala University</strong>, where our team took the arcade game ReLeap all the way to <strong>alt.ctrl.GDC</strong> in San Francisco, and then at <strong>Futuregames</strong> in Stockholm. I joined The Gang as an intern in 2022 and have been there since, going from Roblox games for brands like Amazon and Samsung to Unreal Engine games on Steam. Along the way I also got to teach high school students their first Unreal Blueprints, which was a lot of fun.
+          </p>
+        </div>
+        <div>
+          <div class="how-title">How I like to work</div>
+          <ul class="how-list">
+            <li>
+              <span class="how-icon">🧪</span>
+              <div><strong>Get it playable early</strong><span>I build my own prototypes, so we can test an idea before anyone spends weeks on it.</span></div>
+            </li>
+            <li>
+              <span class="how-icon">🎮</span>
+              <div><strong>Let the playtests decide</strong><span>Good design is iterative. If testers find something tedious, it changes, even if it was my idea.</span></div>
+            </li>
+            <li>
+              <span class="how-icon">🤝</span>
+              <div><strong>Speak the same language</strong><span>Working in both design and code makes it easy to talk with programmers and artists, and to keep scope grounded.</span></div>
+            </li>
+            <li>
+              <span class="how-icon">🤖</span>
+              <div><strong>Use AI where it actually helps</strong><span>I use AI agents and workflows for quick prototypes, balancing tools and docs, so more of my time goes to the design itself.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="cta-strip">
+        <div>
+          <strong>Want to talk games?</strong>
+          <span>I'm always happy to chat about design, tools, or what you're making.</span>
+        </div>
+        <a class="btn btn-honey" href="mailto:v-ros@live.se">Say hi ✉️</a>
+      </div>
+    </section>
   </main>
 
   <!-- PROJECT DETAIL MODAL -->
@@ -1128,7 +1604,7 @@
         <div id="modalLoop" style="display:none;"></div>
 
         <div>
-          <div class="contrib-heading">My Specific Contributions</div>
+          <div class="contrib-heading">What I Did</div>
           <div class="contrib-grid" id="modalContribs"></div>
         </div>
 
@@ -1150,7 +1626,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div>© Vidar Grönros · Stockholm, Sweden</div>
+      <div>© Vidar Grönros · Stockholm, Sweden · Thanks for stopping by!</div>
       <div class="footer-links">
         <a href="mailto:v-ros@live.se">v-ros@live.se</a>
         <a href="tel:+46707738807">+46 70 773 88 07</a>
@@ -1165,14 +1641,14 @@
       {
         id: "incremental",
         featured: true,
-        kicker: "Featured Project · Jan – Nov 2026",
+        kicker: "Featured · What I'm working on right now",
         title: "Unannounced Incremental Colony Game",
-        year: "Jan – Nov 2026 · In Development",
+        year: "Jan 2026 – Present · In Development",
         badge: "The Gang Studio · UE5 Co-op",
         role: "Lead Game Designer & Technical Designer",
         categories: ["studio", "unreal"],
         coverImage: "assets/inc-conquer.png",
-        summary: "Co-op hex-grid incremental colony game in Unreal Engine 5 where players start small, automate production, lead an AI combat squad, and monopolize the island. Worked across tools programming, C++ gameplay/AI, and economy systems design.",
+        summary: "A co-op incremental colony game in Unreal Engine 5. You run a bee colony like a company, automate production, take your squad into real-time fights and buy up island after island. I lead the design and build a lot of it myself: tools, C++ gameplay and AI, and the economy.",
         tags: ["Unreal Engine 5", "C++ & Blueprints", "GAS & StateTree", "Scriptable Tools", "Systems & Economy"],
         featuredStats: [
           { value: "426", label: "Commits" },
@@ -1181,87 +1657,114 @@
         ],
         stats: [
           { value: "426", label: "Commits" },
-          { value: "10 mo", label: "Jan – Nov 2026" },
+          { value: "11 mo", label: "Jan 2026 – Present" },
           { value: "25", label: "Steam Playtest Builds" },
-          { value: "25", label: "Team Docs Written" }
+          { value: "25", label: "Docs Written" }
         ],
         specs: {
           "Role": "Lead Game Designer & Technical Designer",
           "Studio / Context": "The Gang Studio (14-Dev Team)",
           "Engine": "Unreal Engine 5 (C++, Blueprints, GAS, StateTree)",
-          "Scope / Status": "In Development · Steam Listen-Server Co-op"
+          "Scope / Status": "In Development · Steam Co-op · 2 Islands, ~25 Buildings, 100+ Items"
         },
-        overview: "As Lead Game Designer on an unannounced co-op hex-grid incremental colony game in Unreal Engine 5, I took the initial concept and worked together with the team to turn it into a playable prototype and then into full production. My approach here, and in my design work in general, is strongly player-centric: making every loop, fight, and decision feel clear, responsive, and rewarding. Across ten months I worked across ideation in Figma, economy and progression systems, C++ StateTree AI and GAS combat, and building the custom World Editor our level team uses every day.",
+        overview: "I've been on this game since the very first concept, and together with the team I took it from an idea to a playable prototype and then into full production. The setup is a bit of corporate satire: you start as a numbered intern at a honey megacorp, get promoted to middle manager, and get sent off to buy up every piece of land on a new island. As lead designer I care most about how the game feels to play, so our Steam playtests have driven the biggest changes. I'm also hands-on every day with the economy and progression, C++ StateTree AI, GAS combat, and the World Editor our level team builds the game in.",
         loop: {
-          heading: "Core Export Economy Loop (Designed & Implemented)",
+          heading: "Core Loop",
           steps: [
-            { title: "1. Harvest & Grow", desc: "Seed quality, luck rolls, regrowth & evergreen crops" },
-            { title: "2. Automate", desc: "Colonists auto-craft, overcharge & colony boosters" },
-            { title: "3. Packager", desc: "Goods packed into valued instance-data packages" },
-            { title: "4. Package Seller", desc: "Capped 4-step selling tiers & physical payout pickups" },
-            { title: "5. Monopolize!", desc: "Buy new hex zones, buildings, bonuses & promotions", accent: true }
+            { title: "1. Harvest", desc: "Hit flowers, collect token drops, land crits on marked flowers" },
+            { title: "2. Automate", desc: "Colonists haul and craft, bonus boards boost the colony" },
+            { title: "3. Package & Sell", desc: "Bigger packages pay more, up to 4 selling tiers" },
+            { title: "4. Conquer", desc: "Take your squad and beat the guards to unlock new land" },
+            { title: "5. Monopolize!", desc: "Buy every zone, then fly off to the next island", accent: true }
           ]
         },
         contributions: [
           {
             spanFull: true,
-            title: "Player-Centric Design, Figma Ideation & Alignment",
+            title: "Leading the Design",
             bullets: [
-              "Led early ideation, user flows, and system mockups in <strong>Figma</strong> to explore mechanics and align on player experience before committing engineering time.",
-              "Acted as the bridge between the <strong>dev team, producer, and product owner</strong>, finding smart design compromises and practical solutions that protect player fun while respecting scope and production goals.",
-              "Kept every decision <strong>player-centric</strong>, validating combat readability, onboarding, and economy pacing through regular Steam playtests."
+              "Explored mechanics, user flows and system mockups in <strong>Figma</strong> early on, so the team could agree on the player experience before anyone spent engineering time on it.",
+              "Worked as the link between the <strong>dev team, producer and product owner</strong>, finding compromises that keep the game fun while staying within scope.",
+              "Used regular <strong>Steam playtests</strong> and user research to cut what felt tedious and double down on what players loved (more on that below)."
             ]
           },
           {
-            title: "Systems Design: Economy, Priorities & Balance",
+            title: "Economy, Priorities & Balance",
             bullets: [
-              "Built the <strong>packaging & selling-tier chain</strong> end to end (capped at 4 steps per tier) plus a one-setting toggleable Item Seller loop for A/B playtesting without losing saved state.",
-              "Fixed colonist planting priorities by introducing <strong>lead-time job pricing</strong> so crops are replanted before scarcity hits, unified in one reversible pricing function.",
-              "Owned colony bonus buildings, promotion reward cards, statuses (lightning strikes, spreading mold), dynamic quest skipping, token-based item text, and <strong>whole-game balance passes</strong>."
+              "Built the <strong>packaging and selling-tier chain</strong> end to end, plus a switch for an alternative Item Seller loop so we could A/B test it in playtests without breaking anyone's save.",
+              "Fixed colonists replanting crops too late by adding <strong>lead-time job pricing</strong>, so they replant before you run out.",
+              "Owned the colony bonus buildings, promotion reward cards, status effects like lightning strikes and spreading mold, quest skipping, and the <strong>balance passes</strong> across the whole game."
             ]
           },
           {
-            title: "Combat V3 & Squad Companion AI (C++ StateTree)",
+            title: "Combat & Squad AI (C++ StateTree)",
             bullets: [
-              "Replaced dog-pile fights with <strong>max-2 attack slots</strong> (waiting ring), stagger meters (1.5s stun + <strong>2× crit damage</strong>), telegraphed heavy specials (3 target circles, never on water), and unified world health bars.",
-              "Rebuilt squad companions on custom <strong>C++ StateTree tasks</strong> over 10 rounds of PIE testing (fixing 4 freezes from one shared arrival-threshold cause), giving them swarm-style following and threat interception.",
-              "Implemented <strong>Active Aim, Auto-Aim & Squad Orders</strong> (Offensive/Defensive + target lock) with unified bindings across mouse, keyboard, and gamepad."
+              "Stopped every enemy from dog-piling the player: now <strong>only 2 can attack at once</strong> while the rest wait in a ring. Added stagger (a 1.5s stun and <strong>2× crit damage</strong>), telegraphed heavy attacks and shared health bars.",
+              "Rebuilt the squad bees on custom <strong>C++ StateTree tasks</strong> over 10 rounds of testing, so they follow you like a swarm and jump in when something threatens you.",
+              "Added <strong>active aim, auto-aim and squad orders</strong> (offensive/defensive and target lock) that work the same on mouse, keyboard and gamepad."
             ]
           },
           {
-            title: "GAS Abilities, Surface Buildings & Co-op Fixes",
+            title: "Abilities, Buildings & Co-op",
             bullets: [
-              "Moved multitool abilities onto a <strong>GAS montage-and-combo system</strong> with custom cooldown calculations, attack-speed attributes, post-damage regen blocks, and shared player/companion ranged harvesting.",
-              "Made Paving the first walkable <strong>Surface building</strong> cleanly across item drops, enemy pathing, flying colonists, and player speed (verified with a 30-check PIE plan).",
-              "Built fallen companion drop-items (preserving name, traits, stats, and XP for revive with pooled-physics ragdoll fixes) and fixed listen-server <strong>client RPCs, join state, and 3 zone-streaming regressions</strong>."
+              "Moved the multitool onto a <strong>GAS montage and combo system</strong> with custom cooldowns, attack speed, and ranged harvesting shared by the player and the squad.",
+              "Made Paving the first <strong>walkable surface building</strong>, which meant getting item drops, enemy pathing, flying colonists and player speed to all behave on top of it.",
+              "Made fallen squad bees drop as an item you can revive, keeping their name, traits, stats and XP, and fixed <strong>co-op bugs</strong> around client RPCs, joining and zone streaming."
             ]
           },
           {
-            title: "Tools: World Editor V2 (Built From a Team Need)",
+            title: "Tools: World Editor V2",
             bullets: [
-              "Identified a major daily bottleneck in the level team's workflow and rebuilt two fragile Blueprint tools into <strong>one 4-tier C++ Scriptable Tool</strong> (World, Zone, World Actors, Districts) in 48 phased commits.",
-              "Added live previews, footprint-wide selection, overlap refusal, single-step drag-to-move undo, and <strong>Git LFS lock-safe saving</strong> so level work can never be silently lost.",
-              "Verified rules with a <strong>C++ parity commandlet</strong>, plus built a Resource Definition Tool, Niagara JSON asset-dump extensions, debug/cheat GAS tools, and dev-tool sandbox levels."
+              "Saw the level team fighting two fragile Blueprint tools every day, and rebuilt them into <strong>one C++ Scriptable Tool with 4 tiers</strong> (World, Zone, World Actors, Districts) over 48 commits.",
+              "Added live previews, overlap checks, drag-to-move with undo and <strong>source-control-safe saving</strong>, so nobody loses level work by accident again.",
+              "Also built a resource definition tool, debug and cheat tools for GAS, and sandbox levels for testing."
             ]
           }
         ],
+        designIterations: {
+          heading: "What Playtests Changed: Prototype → Production",
+          intro: "The idea was to take a proven, casual bee-collecting loop and give it the deeper meta game a Steam audience wants. The tricky part was adding depth without losing that relaxing \"turn your brain off\" feeling you get while harvesting. These are the biggest changes I led based on what we saw in playtests.",
+          rows: [
+            {
+              area: "Colony",
+              before: "Players had to assign every bee to a building by hand. Testers spent most of their time shuffling workers around, and the relaxing feel was gone.",
+              after: "We removed manual assignment. A <strong>GOAP-based work planner</strong> now picks the best bee for each job and keeps your stock up, so the fun is in sprawling out and expanding."
+            },
+            {
+              area: "Upgrades",
+              before: "Each building had add-ons you had to fit around it, which made the game feel more like Tetris than growing a colony.",
+              after: "The add-ons became <strong>upgrade buildings</strong> you place next to any producer, and the research tree moved out of a menu and into the world as bonus boards."
+            },
+            {
+              area: "World",
+              before: "One big map. Players stayed in the start area building and harvesting, and only went elsewhere when they had to.",
+              after: "A <strong>two-level hex grid</strong> where exploring and expanding happen at the same time, plus separate islands that each get a fresh colony. Chests, landmark zones and a story spot make exploring worth it again."
+            },
+            {
+              area: "Combat",
+              before: "First a slow, stamina-based fight where the player did all the work. Then bees only, where the player just ran around in circles.",
+              after: "Now the player <strong>starts fights with their tool and commands the squad</strong> (focus a target, recall), while the bees do most of the damage."
+            }
+          ],
+          note: "<strong>Next up:</strong> getting back the bond players felt with their bees, by promoting high-level workers into squad classes (damage, tank, healer), and using each new island as a soft prestige reset."
+        },
         caseStudy: {
-          heading: "Spotting a Team Need: Rebuilding World Editor V2",
-          intro: "World Editor V2 did not start as a planned feature on the roadmap. Watching the level team lose work and fight two disconnected Blueprint tools every day, I identified the bottleneck, wrote a clear spec with the team, and rebuilt it into one reliable editor.",
-          before: "Two separate Blueprint tools (one for zones, one for the world) where work could be lost: some edits were never marked dirty, Load silently discarded unsaved work, and a save blocked by a file lock only logged in the background so edits looked saved and were <strong>gone on restart</strong>. Buildings could overlap and resources did not preview in the editor.",
-          after: "One unified 4-tier C++ tool in the editor's native look. Every save <strong>checks out dev and shipping assets under a Git LFS lock first</strong> and refuses with a dialog rather than losing work. Includes footprint-wide selection, overlap refusal, drag-to-move undo, and live resource and lowered-ground previews.",
-          note: "<strong>A call I'd make again:</strong> I originally built the per-instance data panel as custom hand-made rows, which could never match Unreal's Details panel on tag pickers, arrays, or large numbers. I deleted ~400 lines and reused the engine's native property editor instead."
+          heading: "Spotting a Team Need: World Editor V2",
+          intro: "This one was never on the roadmap. I saw the level team losing work and juggling two separate Blueprint tools every day, so I wrote a spec together with them and rebuilt it into one editor they could trust.",
+          before: "Two separate Blueprint tools, one for zones and one for the world. Work could just disappear: some edits never got marked as changed, Load threw away unsaved work without asking, and if a file was locked the save failed quietly in the log, so your edits looked saved but were <strong>gone after a restart</strong>. Buildings could also overlap, and resources didn't show up in the editor.",
+          after: "One C++ tool with 4 tiers that looks and feels like the rest of Unreal. Every save <strong>checks out the files under a Git LFS lock first</strong>, and if it can't, it tells you instead of losing your work. It also has footprint selection, overlap checks, drag-to-move with undo, and live previews of resources and lowered ground.",
+          note: "<strong>A call I'd make again:</strong> I first built the per-instance data panel with my own custom rows, but it could never match Unreal's Details panel for things like tag pickers, arrays or big numbers. So I deleted around 400 lines and used the engine's own property editor instead."
         },
         visualHighlights: [
           {
             title: "World Editor V2 (4-Tier Hex World Tool)",
-            caption: "Stamp reusable hex zones, preview world resources, and save safely with Git LFS lock checks.",
+            caption: "Stamp reusable hex zones onto the world, preview resources, and save without losing work.",
             img: "assets/inc-world-editor.png",
             mediaIndex: 1
           },
           {
-            title: "Zone Creation Editor (Live Hex Brush Palette)",
-            caption: "Paint terrain, props, resources, and blockers with rotation, height stepping, and live thumbnails.",
+            title: "Zone Creation Editor (Hex Brush Palette)",
+            caption: "Paint terrain, props, resources and blockers, with rotation, height steps and live thumbnails.",
             img: "assets/inc-zone-editor.png",
             mediaIndex: 2
           }
@@ -1270,8 +1773,10 @@
           { label: "🌟 Progression (Start Small → Monopolize!)", type: "image", url: "assets/inc-banner.jpg" },
           { label: "🛠️ World Editor V2 (UE5 Tool)", type: "image", url: "assets/inc-world-editor.png" },
           { label: "🛠️ Zone Creation Editor", type: "image", url: "assets/inc-zone-editor.png" },
-          { label: "📷 Automate & Production", type: "image", url: "assets/inc-automate.png" },
-          { label: "📷 Conquer (AI Squad)", type: "image", url: "assets/inc-conquer.png" },
+          { label: "📷 Colony (Day)", type: "image", url: "assets/inc-colony-day.jpg" },
+          { label: "📷 Squad Combat", type: "image", url: "assets/inc-combat.jpg" },
+          { label: "📷 Crystal Island", type: "image", url: "assets/inc-crystal-island.jpg" },
+          { label: "📷 Colony (Night)", type: "image", url: "assets/inc-colony-night.jpg" },
           { label: "📷 Monopolize! (Full Island)", type: "image", url: "assets/inc-monopolize.jpg" }
         ],
         links: []
@@ -1285,7 +1790,7 @@
         categories: ["studio", "unreal"],
         coverImage: "assets/moove-cover.jpg",
         hoverVideo: "assets/moove-clip1.mp4",
-        summary: "Co-op herding game on Steam (UE5) where I designed and implemented items and environmental hazards, tuned movement and game feel, and took the world from blockout to finished level.",
+        summary: "A co-op herding game on Steam. I designed and built items and hazards, tuned the movement and game feel, and took the world from blockout to a finished level.",
         tags: ["Unreal Engine 5", "Technical Design", "Game & Level Design", "Game Feel"],
         specs: {
           "Role": "Game, Technical & Level Designer",
@@ -1293,25 +1798,25 @@
           "Engine": "Unreal Engine 5",
           "Scope / Status": "PC (Steam)"
         },
-        overview: "Moove is a co-op herding game on Steam where players ride horses and drive a herd of cows across a wild frontier packed with dynamic hazards, usable items, and physics-driven chaos.",
+        overview: "Moove is a co-op herding game where you and your friends ride horses and drive a herd of cows across the wild frontier, dodging hazards and using items along the way. It tends to get pretty chaotic.",
         contributions: [
           {
-            title: "Game Design: Items & Environmental Hazards",
-            desc: "Designed and implemented interactive cowboy items and frontier environmental hazards in Unreal Engine 5."
+            title: "Items & Hazards",
+            desc: "Designed and built the cowboy items and the frontier hazards in Unreal Engine 5."
           },
           {
-            title: "Game Feel & Movement",
-            desc: "Designed, tweaked, and polished core movement and moment-to-moment game feel."
+            title: "Movement & Game Feel",
+            desc: "Designed the core movement and kept tweaking and polishing it until riding and herding felt good moment to moment."
           },
           {
-            title: "Level Design: Blockout to Finished Level",
-            desc: "Designed the game world and took the level all the way from initial blockout through to the finished playable level."
+            title: "Level Design, Blockout to Finish",
+            desc: "Designed the game world and took the level all the way from the first blockout to the finished, playable level."
           }
         ],
         media: [
-          { label: "🎬 Frontier Hazards Clip", type: "video", url: "assets/moove-clip1.mp4" },
-          { label: "🎬 Gameplay & Movement Clip", type: "video", url: "assets/moove-clip2.mp4" },
-          { label: "🎬 Physics & Chaos Clip", type: "video", url: "assets/moove-clip3.mp4" },
+          { label: "🎬 Frontier Hazards", type: "video", url: "assets/moove-clip1.mp4" },
+          { label: "🎬 Gameplay & Movement", type: "video", url: "assets/moove-clip2.mp4" },
+          { label: "🎬 Cow Chaos", type: "video", url: "assets/moove-clip3.mp4" },
           { label: "📷 World Screenshot 1", type: "image", url: "assets/moove-ss1.jpg" },
           { label: "📷 World Screenshot 2", type: "image", url: "assets/moove-ss2.jpg" }
         ],
@@ -1327,7 +1832,7 @@
         role: "Lead Game Designer & Technical Designer",
         categories: ["studio", "unreal"],
         coverImage: "assets/mlc-cover.jpg",
-        summary: "High-speed multiplayer PvP dodge-brawler on Steam (UE5). Served as Lead Game Designer & Technical Designer, taking the project from initial prototype to finished game.",
+        summary: "A fast multiplayer PvP game on Steam, adapted from the Roblox hit Blade Ball. As lead and technical designer I took it from the first prototype to the finished game.",
         tags: ["Unreal Engine 5", "Lead Game Designer", "Technical Design", "PvP Combat"],
         specs: {
           "Role": "Lead Game Designer & Technical Designer",
@@ -1335,19 +1840,19 @@
           "Engine": "Unreal Engine 5",
           "Scope / Status": "Prototype → Finished Game (Steam)"
         },
-        overview: "Major League Curveball is a fast-paced multiplayer PvP arena brawler adapting the Roblox hit Blade Ball for PC/Steam. As both Lead Game Designer and Technical Designer, I guided the game from early prototype to finished release.",
+        overview: "Major League Curveball brings the Roblox hit Blade Ball to PC and Steam: a fast multiplayer arena game where you deflect a speeding ball back at your opponents. I was both lead game designer and technical designer, and took the game from early prototype all the way to release.",
         contributions: [
           {
-            title: "Lead Game Design: Prototype to Finished Game",
-            desc: "Led game design from initial prototype through to finished game, defining core combat rules, progression, and arena gameplay."
+            title: "Leading the Design",
+            desc: "Led the design from the first prototype to the finished game, setting the combat rules, progression and arena gameplay."
           },
           {
-            title: "Technical Design & Deflection Combat",
-            desc: "Implemented and tuned high-speed ball-deflection timing, parry windows, and hit feedback in Unreal Engine 5 so split-second clashes feel crisp and fair."
+            title: "Deflection Combat",
+            desc: "Implemented and tuned the deflection timing, parry windows and hit feedback in UE5, so those split-second clashes feel fair and satisfying."
           },
           {
-            title: "Abilities, Weapons & Arena Iteration",
-            desc: "Designed, prototyped, and balanced player abilities and arena interactions across 4 arenas, 14 abilities, and 38 weapons."
+            title: "Abilities, Weapons & Arenas",
+            desc: "Designed, prototyped and balanced 14 abilities, 38 weapons and 4 arenas."
           }
         ],
         media: [
@@ -1369,7 +1874,7 @@
         categories: ["studio"],
         coverImage: "assets/amazon-cover.jpg",
         hoverVideo: "https://youtu.be/YAuAwa9mLU4",
-        summary: "Competitive Roblox mini-game & sled-racing experience for Amazon that generated 30.8M community votes and 778K claimed UGCs.",
+        summary: "A Roblox minigame and sled-racing event for Amazon. The UGC voting I came up with got 30.8M community votes and 778K claimed items.",
         tags: ["Roblox Studio (Luau)", "Lead Game Designer", "Minigames & Racing", "30.8M Votes"],
         specs: {
           "Role": "Lead Game Designer",
@@ -1377,19 +1882,19 @@
           "Engine": "Roblox Studio (Luau)",
           "Scope / Status": "Shipped · 30.8M Votes & 778K UGCs"
         },
-        overview: "Served as Lead Game Designer for 2023: Amazon's Holiday Dash on Roblox, creating competitive mini-game experiences themed around woodland characters and culminating in the 'Downhill Derby' sled race.",
+        overview: "I was lead game designer on Amazon's Holiday Dash on Roblox for the 2023 holidays: a set of competitive minigames themed around woodland characters, building up to the Downhill Derby sled race.",
         contributions: [
           {
-            title: "Downhill Derby & Mini-Game Structure",
-            desc: "Created competitive mini-games based on woodland character themes, culminating in the 'Downhill Derby' multiplayer sled race."
+            title: "Downhill Derby & Minigames",
+            desc: "Designed competitive minigames around the woodland characters, all building up to the Downhill Derby, a multiplayer sled race."
           },
           {
-            title: "Vehicle Customization Features",
-            desc: "Designed and implemented sled/vehicle customization features so players could personalize their rides between races."
+            title: "Sled Customization",
+            desc: "Designed and implemented sled customization, so players could make their ride their own between races."
           },
           {
-            title: "Boxheads UGC Strategy (30.8M Votes)",
-            desc: "Introduced the 'Boxheads' UGC collection based on Amazon's iconic packaging with bi-weekly community voting, generating 30.8M votes and 778K claimed UGCs."
+            title: "Boxheads UGC (30.8M Votes)",
+            desc: "Came up with the Boxheads, a UGC collection based on Amazon's iconic boxes, with a new community vote every two weeks. It got 30.8M votes and 778K claimed items."
           }
         ],
         media: [
@@ -1408,7 +1913,7 @@
         categories: ["studio"],
         coverImage: "assets/samsung-cover.jpg",
         hoverVideo: "assets/samsung-trailer.mp4",
-        summary: "Major Space Cup expansion for Samsung Space Tycoon, featuring Space Football, the Over the Horizon obstacle course, and PvP minigames.",
+        summary: "The Space Cup update for Samsung Space Tycoon on Roblox, with Space Football, the Over the Horizon obstacle course and PvP minigames.",
         tags: ["Roblox Studio (Luau)", "Lead Game Designer", "Minigame Design", "Live Update"],
         specs: {
           "Role": "Lead Game Designer",
@@ -1416,19 +1921,19 @@
           "Engine": "Roblox Studio (Luau)",
           "Scope / Status": "Shipped Live Update"
         },
-        overview: "Served as Lead Game Designer on the Space Cup live update for Samsung Space Tycoon on Roblox, expanding the Samsung Space Station with competitive sports arenas, obstacle courses, and new vehicle progression.",
+        overview: "I was lead game designer on the Space Cup update for Samsung Space Tycoon on Roblox. It added sports arenas, an obstacle course and new vehicles to the Samsung Space Station.",
         contributions: [
           {
             title: "Space Football & PvP Minigames",
-            desc: "Led design and tuning for competitive multiplayer events at the Space Cup Arena, including Space Football alongside Over the Net and SpeeZ Racer."
+            desc: "Led the design and tuning of the multiplayer events in the Space Cup Arena: Space Football, Over the Net and SpeeZ Racer."
           },
           {
-            title: "Over the Horizon Obstacle Course & Scavenger Hunt",
-            desc: "Designed exploration and platforming challenges across the space station to guide players between hub activities."
+            title: "Obstacle Course & Scavenger Hunt",
+            desc: "Designed the Over the Horizon obstacle course and a scavenger hunt that leads players around the station between activities."
           },
           {
-            title: "Vehicle Shop & Progression Items",
-            desc: "Integrated new purchasable vehicle items into the station economy to reward event participation."
+            title: "Vehicle Shop",
+            desc: "Added new vehicles to the station's shop as rewards for taking part in the event."
           }
         ],
         media: [
@@ -1449,7 +1954,7 @@
         coverImage: "assets/releap-cover.png",
         coverFit: "contain",
         hoverVideo: "assets/releap-clip.mp4",
-        summary: "2D rooftop runner played with a custom pull-back handlebar and foot-slider arcade controller. Selected among ~20 games worldwide for alt.ctrl.GDC in San Francisco.",
+        summary: "A rooftop runner you play with a homemade arcade controller: pull back a handlebar to jump, slide a pedal with your foot to duck. One of about 20 games picked worldwide for alt.ctrl.GDC in San Francisco.",
         tags: ["Unity (C#)", "Technical Design", "Custom Arcade Hardware", "alt.ctrl.GDC"],
         specs: {
           "Role": "Technical Designer (Hardware & Unity C#)",
@@ -1457,24 +1962,24 @@
           "Engine": "Unity (C#) + Custom Arcade Cabinet",
           "Scope / Status": "alt.ctrl.GDC 2019 · GGC Diversity Award"
         },
-        overview: "ReLeap is a 2D rooftop parkour runner built around physical anticipation and release. Players pull back a tensioned handlebar to charge jumps and slide a floor pedal with their foot to duck under obstacles.",
+        overview: "ReLeap is a 2D rooftop parkour runner built around the feeling of charging up and letting go. You pull back a tensioned handlebar to charge your jump, and slide a pedal on the floor with your foot to duck under things. We made it as a team of six at Uppsala University and got to bring it all the way to GDC.",
         contributions: [
           {
-            title: "Physical Arcade Controller Build",
-            desc: "Prototyped and built the physical arcade controller hardware, combining a pull-back charge handlebar with a floor-mounted foot slider."
+            title: "Building the Controller",
+            desc: "Prototyped and built the controller hardware: a pull-back handlebar for charging jumps and a foot slider on the floor."
           },
           {
-            title: "Unity (C#) Hardware-to-Game Integration",
-            desc: "Programmed C# scripts in Unity to read physical controller inputs and translate pull tension directly into variable jump trajectories."
+            title: "Hooking It Up in Unity (C#)",
+            desc: "Wrote the C# that reads the controller and turns how far you pull the handlebar into how far you jump."
           },
           {
-            title: "Accessible Secondary Controller & GDC Showcase",
-            desc: "Helped build an extra accessible controller for physically impaired players and exhibited the cabinet live on the GDC show floor in San Francisco."
+            title: "Accessible Controller & GDC",
+            desc: "Helped build an extra controller for players with physical impairments, and showed the cabinet live on the GDC show floor in San Francisco."
           }
         ],
         media: [
-          { label: "🎬 Arcade Controller & Gameplay", type: "video", url: "assets/releap-clip.mp4" },
-          { label: "📷 Custom Controller Cabinet", type: "image", url: "assets/releap-cabinet.jpg" },
+          { label: "🎬 Controller & Gameplay", type: "video", url: "assets/releap-clip.mp4" },
+          { label: "📷 The Cabinet", type: "image", url: "assets/releap-cabinet.jpg" },
           { label: "📷 Showcase Setup", type: "image", url: "assets/releap-showcase.jpg" },
           { label: "📷 One-Page Design Sheet", type: "image", url: "assets/releap-sheet.png" }
         ],
@@ -1489,7 +1994,7 @@
         categories: ["unreal", "showcase"],
         coverImage: "assets/mrstime-cover.jpg",
         hoverVideo: "assets/mrstime-clip1.mp4",
-        summary: "3rd-person time-loop puzzle game where I built a custom data-driven Pipebuilder Editor Tool, beam/mirror puzzle systems, and smart interaction UX in Unreal Blueprints.",
+        summary: "A third-person time-loop puzzle game. I built a pipe-building editor tool, the beam and mirror puzzles, and the interaction system, all in Unreal Blueprints.",
         tags: ["Unreal Blueprints", "Technical Design", "Editor Tooling", "UX Design"],
         specs: {
           "Role": "Technical Designer & Scrum Master",
@@ -1497,25 +2002,25 @@
           "Engine": "Unreal Engine 4 (Blueprints)",
           "Scope / Status": "Editor Tools, Puzzle Scripting & UX"
         },
-        overview: "Mrs. Time is a 3rd-person time-loop puzzle game where players record up to 3 time-clones of themselves and route Time Stream beams through mirror and pipe networks within a 14-minute loop.",
+        overview: "Mrs. Time is a third-person puzzle game set in a 14-minute time loop. You record up to 3 clones of yourself and route Time Stream beams through mirrors and pipe networks to solve each puzzle.",
         contributions: [
           {
-            title: "Custom Pipebuilder Editor Tool",
-            desc: "Built a DataTable-driven Unreal editor tool that spawns aligned pipes, auto-wires references, shows XYZ gizmos, moves whole networks, and supports one-click undo."
+            title: "Pipebuilder Editor Tool",
+            desc: "Built a DataTable-driven editor tool that spawns lined-up pipes, wires up references automatically, moves whole networks at once and has one-click undo."
           },
           {
-            title: "Time-Stream Beam, Mirrors & Pipe Logic",
-            desc: "Scripted all Blueprint functionality for bouncing time beams off mirrors and routing flow through missing, valve, broken, and activator pipes."
+            title: "Beams, Mirrors & Pipes",
+            desc: "Scripted all the Blueprint logic for bouncing time beams off mirrors and sending them through missing, valve, broken and activator pipes."
           },
           {
-            title: "Screen-Center Interaction UX & Clone UI",
-            desc: "Replaced pinpoint raycast aiming with a distance-and-screen-center weighted interaction prompt system, and scripted the diegetic stopwatch UI for time-clone recordings."
+            title: "Interaction & Clone UI",
+            desc: "Replaced pixel-perfect aiming with prompts that pick the object closest to you and the center of the screen, and scripted the in-world stopwatch UI for the clone recordings."
           }
         ],
         media: [
           { label: "🎬 Gameplay Overview", type: "video", url: "assets/mrstime-clip1.mp4" },
           { label: "🎬 Pipebuilder Editor Tool", type: "video", url: "assets/mrstime-clip2.mp4" },
-          { label: "🎬 Smart Interaction Prompt", type: "video", url: "assets/mrstime-clip3.mp4" },
+          { label: "🎬 Interaction Prompts", type: "video", url: "assets/mrstime-clip3.mp4" },
           { label: "📷 Pipebuilder Blueprint", type: "image", url: "assets/mrstime-bp1.png" },
           { label: "📷 Clone Script Blueprint", type: "image", url: "assets/mrstime-bp2.png" }
         ],
@@ -1530,7 +2035,7 @@
         categories: ["unreal", "showcase"],
         coverImage: "assets/holeymoley-cover.png",
         hoverVideo: "assets/holeymoley-clip.mp4",
-        summary: "3rd-person stealth game in Unreal Engine featuring state-driven AI Behavior Trees, diegetic stress feedback, and narrative/cutscene scripting.",
+        summary: "A comedic stealth game in Unreal. I made the AI behavior trees, the in-world stress feedback, and the story and cutscene scripting.",
         tags: ["Unreal Blueprints", "Technical Design", "AI Behavior Trees", "Stealth & UX"],
         specs: {
           "Role": "Technical Designer & AI Designer",
@@ -1538,19 +2043,19 @@
           "Engine": "Unreal Engine 4 (Blueprints & Behavior Trees)",
           "Scope / Status": "AI Behavior, Diegetic UX & Onboarding"
         },
-        overview: "Holey Moley is a 3rd-person comedic stealth game where a mole trapped in overly bright, cheerful Heaven must steal items from animals and hide in dark shadows to keep its stress heart-rate from exploding.",
+        overview: "Holey Moley is a comedic third-person stealth game. You play a mole stuck in a far too bright and cheerful Heaven, stealing things from the animals and hiding in the shadows before your stress gets so high your heart explodes.",
         contributions: [
           {
-            title: "Two-State AI Behavior Trees",
-            desc: "Scripted NPC Behavior Trees that follow learnable routines while happy, transitioning into unpredictable roaming searches once their items are stolen."
+            title: "Two-State AI",
+            desc: "Scripted behavior trees where the animals follow routines you can learn while they're happy, then start searching unpredictably once you've stolen their stuff."
           },
           {
-            title: "Diegetic Stress & Progression Feedback",
-            desc: "Replaced HUD bars with a pulsing mole-face heartbeat indicator and physical 'Happy Meters' in the hub that update via short cutscenes."
+            title: "Stress & Progress Feedback in the World",
+            desc: "Swapped HUD bars for a pulsing mole-face heartbeat, and put physical Happy Meters in the hub that update through short cutscenes."
           },
           {
-            title: "Core Systems & Tutorial Onboarding",
-            desc: "Scripted the player controller, item carry mechanics, dialogue/narration queue manager, and the 3-stage onboarding area."
+            title: "Core Systems & Tutorial",
+            desc: "Scripted the player controller, carrying items, the dialogue and narration queue, and the 3-step tutorial area."
           }
         ],
         media: [
@@ -1571,7 +2076,7 @@
         coverImage: "assets/thequacken-cover.png",
         coverFit: "contain",
         hoverVideo: "assets/thequacken-clip.mp4",
-        summary: "2D top-down stealth-puzzle game where I designed enemy vision/alarm mechanics, hidden ventilation tunnel shortcuts, the 5-level pacing curve, and Unity Rule-Tiles.",
+        summary: "A 2D top-down stealth puzzle game. I designed the enemy vision and alarms, the secret vent shortcuts and the pacing of the first 5 levels, and set up Unity Rule Tiles.",
         tags: ["Unity (C#)", "Game & Level Design", "Stealth & Enemy AI", "Rule-Tiles"],
         specs: {
           "Role": "Game Designer & Level Designer",
@@ -1579,19 +2084,19 @@
           "Engine": "Unity 2D",
           "Scope / Status": "Enemy AI Design, Stealth & Level Pacing"
         },
-        overview: "The Quacken is a 2D top-down pixel-art stealth-puzzle adventure inspired by classic SNES titles, where players sneak a duck out of a crocodile manor before becoming dinner.",
+        overview: "The Quacken is a 2D pixel-art stealth puzzle game inspired by classic SNES games. You sneak a duck out of a crocodile's manor before it ends up as dinner.",
         contributions: [
           {
-            title: "Enemy Behavior & Vision Cone Feedback",
-            desc: "Designed waypoint-patrolling Pig guards and rotating-head Owl 'surveillance cameras' that alert nearby enemies, plus fill-up vision cones for fair stealth grace periods."
+            title: "Enemies & Vision Cones",
+            desc: "Designed pig guards that patrol waypoints and owls that work like security cameras and alert nearby guards. Vision cones fill up gradually, so players get a fair moment to react."
           },
           {
-            title: "Ventilation Tunnels & Hiding Mechanics",
-            desc: "Designed hidden wall-tunnel shortcuts marked by environmental debris tells and under-table hiding spots using the MDA framework."
+            title: "Vents & Hiding Spots",
+            desc: "Designed secret vent shortcuts in the walls, hinted at with debris, and spots to hide under tables, using the MDA framework."
           },
           {
-            title: "5-Level Pacing Curve & Unity Rule-Tiles",
-            desc: "Designed the onboarding and difficulty curve across the first 5 levels, and implemented sprite-sheets and Unity Rule-Tiles to speed up team level building."
+            title: "Level Pacing & Rule Tiles",
+            desc: "Designed the onboarding and difficulty curve across the first 5 levels, and set up sprite sheets and Unity Rule Tiles so the team could build levels faster."
           }
         ],
         media: [
@@ -1759,9 +2264,25 @@
         </div>
       `).join("");
 
+      const iterationsHtml = p.designIterations ? `
+          <div class="modal-case-section">
+            <div class="contrib-heading">${p.designIterations.heading}</div>
+            ${p.designIterations.intro ? `<p class="case-intro">${p.designIterations.intro}</p>` : ""}
+            <div class="iter-head"><span></span><span>Prototype</span><span>Production</span></div>
+            ${p.designIterations.rows.map(r => `
+              <div class="iter-row">
+                <div class="iter-area">${r.area}</div>
+                <p class="iter-before"><span class="iter-mlabel">Prototype</span>${r.before}</p>
+                <p class="iter-after"><span class="iter-mlabel">Production</span>${r.after}</p>
+              </div>
+            `).join("")}
+            ${p.designIterations.note ? `<div class="case-note">${p.designIterations.note}</div>` : ""}
+          </div>
+        ` : "";
+
       if (p.caseStudy) {
         modalCaseStudy.style.display = "block";
-        modalCaseStudy.innerHTML = `
+        modalCaseStudy.innerHTML = iterationsHtml + `
           <div class="modal-case-section">
             <div class="contrib-heading">${p.caseStudy.heading}</div>
             ${p.caseStudy.intro ? `<p class="case-intro">${p.caseStudy.intro}</p>` : ""}
@@ -1778,6 +2299,9 @@
             ${p.caseStudy.note ? `<div class="case-note">${p.caseStudy.note}</div>` : ""}
           </div>
         `;
+      } else if (iterationsHtml) {
+        modalCaseStudy.style.display = "block";
+        modalCaseStudy.innerHTML = iterationsHtml;
       } else {
         modalCaseStudy.style.display = "none";
         modalCaseStudy.innerHTML = "";
@@ -1786,7 +2310,7 @@
       if (p.visualHighlights && p.visualHighlights.length) {
         modalVisuals.style.display = "block";
         modalVisuals.innerHTML = `
-          <div class="contrib-heading">Editor &amp; Tooling Visuals (Click to Inspect Above)</div>
+          <div class="contrib-heading">The Tools Up Close (Click to View Above)</div>
           <div class="modal-visuals-grid">
             ${p.visualHighlights.map(v => `
               <div class="visual-card" data-jump-media="${v.mediaIndex}">
@@ -1891,6 +2415,20 @@
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
       themeBtn.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    });
+
+    function openProjectById(id) {
+      if (activeFilter !== "all") {
+        document.querySelectorAll(".filter-tab").forEach(t => t.classList.toggle("active", t.dataset.filter === "all"));
+        activeFilter = "all";
+        renderGrid();
+      }
+      const idx = currentFiltered.findIndex(p => p.id === id);
+      if (idx >= 0) openModal(idx);
+    }
+
+    document.querySelectorAll("[data-open]").forEach(el => {
+      el.addEventListener("click", () => openProjectById(el.dataset.open));
     });
 
     renderGrid();
